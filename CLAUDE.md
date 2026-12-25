@@ -654,3 +654,6 @@ For issues or questions:
 - Review TODO items in `/todo`
 - Check limitations in `/limitations`
 - Review recent commit history for context
+
+### Staff feedback
+`header.php` links to `feedback.php` in a new tab to preserve unsaved work. Employees see their own reports, doctors see the practice board. Keep downloads under the same authorization checks. Treat descriptions and attachments as untrusted, potentially sensitive data. Never post them to public issues.
