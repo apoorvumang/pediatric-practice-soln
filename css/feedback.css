@@ -1,0 +1,16 @@
+body { background:#f3f7f7; color:#163536; font:16px/1.5 system-ui,sans-serif; margin:0 }
+main { max-width:680px; margin:auto; padding:24px 14px 64px }
+a,summary { color:#086661; font-weight:600 }
+.compose,article { background:white; border:1px solid #d6e3e2; padding:20px; margin-bottom:16px; border-radius:16px; overflow-wrap:anywhere }
+label { display:block; font-weight:600; margin-bottom:16px }
+select,textarea,input,button { font:inherit; max-width:100%; box-sizing:border-box; border-radius:8px; padding:9px; border:1px solid #9ebab7 }
+label select,input,textarea { display:block; width:100%; margin-top:6px }
+button,summary { cursor:pointer }
+button { background:#116562; color:white; font-weight:600; padding:10px 18px; border:none }
+button:hover { background:#084640 }
+p { font-size:14px; color:#476162 }
+span,[role=status] { background:#d7f5e8; padding:4px 10px; border-radius:10px; font-size:14px }
+[role=alert] { color:#a12b18 }
+article div { white-space:pre-wrap; margin:12px 0 }
+article form,details { margin-top:16px; padding-top:14px; border-top:1px solid #d6e3e2 }
+details textarea { margin-bottom:10px }

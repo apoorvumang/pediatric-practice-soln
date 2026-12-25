@@ -221,7 +221,12 @@ function countMessages(e)
 	<h1 id="logo-text"><a href="index.php" title="">Pediatric Software</a></h1>
 	<p id="slogan">Schedules vaccines for patients</p> -->
 
-	<div  id="nav">
+	<?php if (!isset($_SESSION['patient_id']) && !empty($_SESSION['name']) && in_array($_SESSION['type'], ['doctor','employee'], true)) { ?>
+        <a href="feedback.php?page=<?= urlencode($currentFile) ?>" target="_blank" rel="noopener noreferrer"
+           style="position:fixed;right:14px;bottom:14px;z-index:900;background:#116562;color:white;padding:10px 16px;border-radius:22px;font:bold 15px Arial;box-shadow:0 2px 8px #0003"
+           onclick="this.href = this.href.split('&amp;screen=')[0] + '&amp;screen='+innerWidth+'x'+innerHeight">Feedback ↗</a>
+        <?php } ?>
+        <div  id="nav">
 		<ul>
 			<li <?php if($currentFile=="index.php") { ?> id="current" <?php }?>><a href="index.php">Home</a></li>
 			<?php if($_SESSION['name']) { ?>
