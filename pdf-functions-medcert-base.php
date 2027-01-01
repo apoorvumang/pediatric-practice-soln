@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/clinic-letterhead.php';
 
 abstract class MedicalCertificatePDF extends FPDF
 {
@@ -30,21 +31,27 @@ abstract class MedicalCertificatePDF extends FPDF
 
 	private function drawLetterhead()
 	{
-		$this->SetFont('Arial', 'B', 16);
-		$this->Cell(100, 7, 'Dr. Mahima Anurag');
-		$this->SetFont('Arial', 'B', 12);
-		$this->Cell(0, 7, "Specialists' Clinic", 0, 1, 'R');
-
-		$this->SetFont('Arial', '', 11);
-		$this->Cell(100, 5, 'MBBS, MD(Pediatrics)');
-		$this->Cell(0, 5, 'C-14 Community Centre', 0, 1, 'R');
-		$this->Cell(100, 5, 'Consultant Child Specialist and Neonatologist');
-		$this->Cell(0, 5, 'Naraina Vihar', 0, 1, 'R');
-		$this->Cell(100, 5, 'Regn. No. DMC-3334');
-		$this->Cell(0, 5, 'New Delhi - 110028', 0, 1, 'R');
-		$this->Cell(0, 5, 'Tel. 9717585207', 0, 1, 'R');
-
-		$lineY = $this->GetY() + 3;
-		$this->Line($this->lMargin, $lineY, $this->w - $this->rMargin, $lineY);
+		$columns = clinicLetterhead();
+		foreach ([0 => 13, 2 => 143] as $column => $x) {
+			foreach ($columns[$column] as $i => $line) {
+				$accent = $i === 0 || $i === 4;
+				$this->SetTextColor(...($accent ? [159, 31, 82] : [48, 55, 63]));
+				$this->SetFont('Arial', $accent ? 'B' : '', $i === 0 ? 11 : 8.5);
+				$this->SetXY($x, 13 + 4.6 * $i + ($i >= 4 ? 2 : 0));
+				$this->Cell(54, 4.6, $line);
+			}
+		}
+		foreach ($columns[1] as $i => $line) {
+			$this->SetXY(67, [14, 23, 31, 36, 42][$i]);
+			$this->SetTextColor(...($i === 0 ? [159, 31, 82] : [48, 55, 63]));
+			$this->SetFont('Arial', ['B', 'I', '', '', 'B'][$i], [21, 10, 9, 9, 10][$i]);
+			$this->Cell(76, 6, $line, 0, 0, 'C');
+		}
+		$this->SetDrawColor(159, 31, 82);
+		$this->SetLineWidth(0.65);
+		$this->Line(13, 55, 197, 55);
+		$this->SetDrawColor(0);
+		$this->SetLineWidth(0.2);
+		$this->SetTextColor(0);
 	}
 }
