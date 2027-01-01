@@ -10,3 +10,27 @@ input,textarea { display: block; width: 100%; padding: 10px; margin-top: 5px; fo
 button { background: #076764; color: white; font: 600 15px system-ui; padding: 11px 18px; border: 0; border-radius: 7px; cursor: pointer }
 .delete { display: inline; border: none; margin: 0; padding: 0 }
 .delete button { color: #a02241; background: white; padding: 0 14px }
+[hidden] { display: none }
+.measures { display: flex; gap: 20px }
+.measures label { flex: 1; min-width: 0 }
+.sheet header { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 12px; border-bottom: 2px solid #9f1f52; padding-bottom: 16px; font-size: 12px }
+.sheet header strong { color: #9f1f52; font-size: 14px }
+.sheet header div:nth-child(2) { text-align: center }
+.sheet header div:nth-child(2) strong { font-size: 23px }
+.sheet h1 { font-size: 22px }
+.sheet h2 { font-size: 16px; color: #076764; break-after: avoid }
+.instructions { white-space: pre-wrap }
+.sheet footer { margin-top: 56px; text-align: right; break-inside: avoid }
+nav button { margin-left: 20px }
+@media screen and (max-width: 650px) {
+    .sheet header { display: block; text-align: center }
+    .sheet header div { margin-top: 12px }
+}
+@media print {
+    body { background: white; font-size: 11pt }
+    main, .sheet { margin: 0; padding: 0; border: 0; max-width: none }
+    main > :not(.sheet) { display: none }
+    .sheet header { font-size: 8pt }
+    .sheet header strong { font-size: 9pt }
+    .sheet header div:nth-child(2) strong { font-size: 15pt }
+}

@@ -24,3 +24,6 @@ Doctors can update statuses and prepare an editable text report to paste into Ch
 
 ### Patient reports
 Doctors can open Patient reports next to Patient Notes. Each practice needs CREATE on first use (or pre-create patient_reports using the SQL in patient-reports.php), SELECT, INSERT and DELETE. Use the prescription Spaces credentials with private PutObject, GetObject and DeleteObject access under patient-reports/ in the existing bucket. Keep this prefix out of any public bucket policies. Back up both the private objects and metadata. PHP fileinfo and the AWS SDK are required. For the full file size limit set upload_max_filesize=10M and post_max_size=12M or higher.
+
+### Digital prescriptions
+Open Digital prescription from patient information as a doctor. Check the dated measurements before use. Enter instructions, review, then confirm to save an immutable record. Print or save a PDF from the saved record and sign it separately. The practice database needs CREATE on first use (or pre-create digital_prescriptions using the SQL in digital-prescription.php), SELECT, INSERT and UPDATE for duplicate submission handling. Include this table in private backups.
