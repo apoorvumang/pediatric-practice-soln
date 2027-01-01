@@ -660,3 +660,6 @@ For issues or questions:
 
 ### Patient documents
 Doctor-only document pages load patient-document-context.php for practice selection, patient lookup and per-page CSRF protection. patient-reports.php stores private objects and serves previews through an authenticated lookup. Never use the public prescription upload handler for reports.
+
+### Digital prescriptions
+digital-prescription.php uses the doctor-only patient document context. The latest visit with measurements supplies editable values. The doctor reviews a signed server snapshot before saving it to digital_prescriptions. Print from a saved record using the browser. The signature line is for the clinician to sign manually. The clinic directory is shared with certificate PDFs through clinic-letterhead.php.
