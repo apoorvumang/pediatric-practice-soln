@@ -93,18 +93,6 @@ class PDF extends MedicalCertificatePDF
 		$this->Write(5,$text);
 		// $this->Cell	(70,7,$text,'','','L');
 	}
-
-
-	// Page footer
-	function Footer()
-	{
-		$this->Ln(31);
-		$doctor_name = 'Dr. Mahima Anurag';
-		$this->SetFont('Arial','B',12);
-		$this->Cell(70,7,$doctor_name,'','','L');
-		$this->Ln();
-		$this->Image('mahima-sign.png',32,135,20);
-	}
 }
 
 
