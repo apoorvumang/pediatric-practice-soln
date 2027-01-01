@@ -29,6 +29,15 @@ abstract class MedicalCertificatePDF extends FPDF
 		$this->Ln(20);
 	}
 
+	function Footer()
+	{
+		$this->Ln(6);
+		$this->Image(__DIR__ . '/mahima-sign.png', $this->lMargin + 4, $this->GetY(), 20);
+		$this->Ln(21);
+		$this->SetFont('Arial', 'B', 12);
+		$this->Cell(70, 7, 'Dr. Mahima Anurag');
+	}
+
 	private function drawLetterhead()
 	{
 		$columns = clinicLetterhead();
