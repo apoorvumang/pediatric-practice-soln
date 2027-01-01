@@ -868,6 +868,9 @@ else if($_POST['vac_date']) {
 
   				</div>
 
+                <?php if ($_SESSION["type"] === "doctor") { ?>
+                <p><strong><a href="patient-reports.php?id=<?= (int)$patient["id"] ?>" target="_blank" rel="noopener">Patient reports</a></strong> · Upload, preview or delete files</p>
+                <?php } ?>
   				<h3>Patient Notes</h3>
   				<form id="updatepatientnotes" role="form" action="" method="post">
   					<div class="form-group">
