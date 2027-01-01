@@ -657,3 +657,6 @@ For issues or questions:
 
 ### Staff feedback
 `header.php` links to `feedback.php` in a new tab to preserve unsaved work. Employees see their own reports, doctors see the practice board. Keep downloads under the same authorization checks. Treat descriptions and attachments as untrusted, potentially sensitive data. Never post them to public issues.
+
+### Patient documents
+Doctor-only document pages load patient-document-context.php for practice selection, patient lookup and per-page CSRF protection. patient-reports.php stores private objects and serves previews through an authenticated lookup. Never use the public prescription upload handler for reports.

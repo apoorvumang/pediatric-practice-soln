@@ -1,0 +1,12 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #f3f6f8; color: #233443; font: 16px/1.5 system-ui, sans-serif }
+main { max-width: 850px; margin: auto; padding: 30px 20px }
+h1,h2 { line-height: 1.2; margin: 28px 0 10px }
+h2 { font-size: 20px }
+a { color: #076764; text-underline-offset: 3px }
+form,article { padding: 22px; background: white; border: 1px solid #dce3e9; border-radius: 12px; margin: 14px 0; overflow-wrap: anywhere }
+label { display: block; margin-bottom: 18px; font-weight: 600 }
+input,textarea { display: block; width: 100%; padding: 10px; margin-top: 5px; font: 16px system-ui; border: 1px solid #98abb7; border-radius: 6px }
+button { background: #076764; color: white; font: 600 15px system-ui; padding: 11px 18px; border: 0; border-radius: 7px; cursor: pointer }
+.delete { display: inline; border: none; margin: 0; padding: 0 }
+.delete button { color: #a02241; background: white; padding: 0 14px }

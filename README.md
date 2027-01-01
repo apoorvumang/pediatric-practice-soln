@@ -21,3 +21,6 @@ Steps for installing on new machine
 Open Feedback from a signed-in staff page. The first visit creates `staff_feedback` in that practice database. If the application lacks CREATE permission, run the CREATE TABLE statement from feedback.php once per practice using an administrator account. Allow SELECT, INSERT and UPDATE. Use PHP mysqli with mysqlnd and fileinfo, upload_max_filesize >= 2M and post_max_size > 2M. Include the table in private backups and apply clinic retention rules to attachments.
 
 Doctors can update statuses and prepare an editable text report to paste into ChatGPT after checking for patient details. Nothing is sent automatically to GitHub or ChatGPT.
+
+### Patient reports
+Doctors can open Patient reports next to Patient Notes. Each practice needs CREATE on first use (or pre-create patient_reports using the SQL in patient-reports.php), SELECT, INSERT and DELETE. Use the prescription Spaces credentials with private PutObject, GetObject and DeleteObject access under patient-reports/ in the existing bucket. Keep this prefix out of any public bucket policies. Back up both the private objects and metadata. PHP fileinfo and the AWS SDK are required. For the full file size limit set upload_max_filesize=10M and post_max_size=12M or higher.
